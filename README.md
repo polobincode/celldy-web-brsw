@@ -26,11 +26,22 @@ celldy-web/
 2. 저장소 **Settings → Pages → Build and deployment**에서 Source를 `Deploy from a branch`, Branch를 `main` / `/(root)`로 지정합니다.
 3. 잠시 후 `https://<계정>.github.io/<저장소>/`에서 확인할 수 있습니다.
 
-### 자체 도메인(예: www.celldy.co.kr) 연결
+### 자체 도메인 (celldy.kr) 연결
 
-1. Settings → Pages → **Custom domain**에 `www.celldy.co.kr` 입력 (저장소에 `CNAME` 파일이 자동 생성됨)
-2. 도메인 DNS에 `www` CNAME 레코드 → `<계정>.github.io` 추가
-3. DNS 반영 후 **Enforce HTTPS** 체크
+저장소에 `CNAME` 파일(`www.celldy.kr`)이 이미 들어 있습니다.
+
+1. 반값도메인 DNS 관리에서 아래 레코드를 추가합니다.
+
+   | 종류 | 호스트 | 값 |
+   |---|---|---|
+   | CNAME | www | `<GitHub계정명>.github.io.` |
+   | A | @ (비워둠) | 185.199.108.153 |
+   | A | @ | 185.199.109.153 |
+   | A | @ | 185.199.110.153 |
+   | A | @ | 185.199.111.153 |
+
+2. Settings → Pages → Custom domain에 `www.celldy.kr`이 표시되는지 확인 → DNS check 통과 후 **Enforce HTTPS** 체크
+3. `celldy.kr`(www 없이)로 접속해도 `www.celldy.kr`로 자동 이동합니다.
 
 ## CoA · 제품 설명서 등록 방법
 
